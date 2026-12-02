@@ -23,4 +23,4 @@
   - [x] test_rbac.py
 - [x] Salt and hashing function on new PII data
 - [x] Fix scripts/stop_docker.sh as points to wrong location for docker-compose.yml
-- [ ] OPTIONAL: Encrypt the passwords in the .env file, make sure HughGraph can still read it
+- [ ] ~~OPTIONAL: Encrypt the passwords in the .env file, make sure HughGraph can still read it~~
