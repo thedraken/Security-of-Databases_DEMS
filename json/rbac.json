@@ -334,6 +334,16 @@
                     "properties": null
                 }
             ]
+        },
+        {
+            "name": "service_indexes",
+            "target_details": [
+                {
+                    "type": "INDEX_LABEL",
+                    "label": "*",
+                    "properties": null
+                }
+            ]
         }
     ],
     "roles": [
@@ -417,6 +427,12 @@
                     "target": "sessions",
                     "operations": [
                         "WRITE"
+                    ]
+                },
+                {
+                    "target": "service_indexes",
+                    "operations": [
+                        "READ"
                     ]
                 }
             ]
