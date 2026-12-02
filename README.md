@@ -1,6 +1,6 @@
 # Security-of-Databases_DEMS
 ## Introduction
-This is a group project to create a graph data base for the class _Security of Databases_ at the University of Luxembourg. The database should help with asset management, session control, and investigating security incidents.\
+This is a group project to create a graph database for the class _Security of Databases_ at the University of Luxembourg. The database should help with asset management, session control, and investigating security incidents.\
 We are using Apache HugeGraph as an underlying DBMS, and implement a simple RBAC scheme on top of this.
 
 ![Picture of the graph schema](https://github.com/thedraken/Security-of-Databases_DEMS/blob/main/pngs/graph_scheme.png "Graph schema")
@@ -10,12 +10,12 @@ The purpose of this graph database is the analysis of devices, sessions and inci
 - For session management, the database allows for more oversight, and possibly notice one account creating a large amount of sessions, a device being used from different accounts, or sessions being created for sessions with invalid accounts.
 - For incident management, it allows for a quick analysis of security events, and analysis of any patterns evolving in the data, such as one user being involved in security incidents repeatedly.
 
-By combining these three focuses into one database, we can give a more complete overview over different security measures. Being a graph database, we can efficiently traverse the data, model connections, find outliers, and create strong queries to analyze our system.
+By combining these three focuses into one database, we can give a more complete overview over different security measures. Being a graph database, we can efficiently traverse the data, model connections, find outliers, and create strong queries to analyse our system.
 
 ## Setup
-To setup the database, you need **python3**, **Docker** and **mkcert** installed.
+To set up the database, you need **`python3`**, **`Docker`** and **`mkcert`** installed.
 ### Script setup
-You can use `./full_setup.sh` to create the environment, create the docker, and then setup the DB. The steps are also broken down into:
+You can use `./full_setup.sh` to create the environment, create the docker, and then set up the DB. The steps are also broken down into:
 - `scripts/setup_environment.sh`
 - `scripts/create_docker.sh`
 - `scripts/setup_db.sh`
@@ -30,7 +30,7 @@ Do not forget to make the script executable, using `chmod +x FILENAME`
 The script `scripts/stop_docker.sh` will stop the docker image and turn the HugeGraph server off.
 
 ### Manual setup
-To setup the database, you need **python3** and **Docker** already installed.
+To set up the database, you need **python3** and **Docker** already installed.
 
 We start by creating the .env file. This file stores important local parameters: the graph url, admin username and password, and a secret token needed for Docker. We can set the .env file up with the `create_env.py` script>. This will prompt you to enter an admin username and password, as well as passwords for each of the test users. If you those later, they will use default passwords.
 ```bash
@@ -94,7 +94,7 @@ There are multiple ways to interact using the interface.
 - The graph scheme is shown on Graph-Overview > hugegraph
 - Gremlin Queries can be executed in Graph Query > GQL Traversal
 
-**IMPORTANT**: The Hubble interface shows all past Gremlin queries of all users that were entered through Hubble. As such, the Gremlin interface should not be used to add senstive data, as unauthorized users could see the query. For sensitive data, use the API calls listed in `curl_api_reference`.
+**IMPORTANT**: The Hubble interface shows all past Gremlin queries of all users that were entered through Hubble. As such, the Gremlin interface should not be used to add sensitive data, as unauthorised users could see the query. For sensitive data, use the API calls listed in `curl_api_reference`.
 
 ## Network security
 TLS terminates at the Caddy docker, and traffic behind it is plain HTTP on trusted interfaces only.
@@ -114,7 +114,7 @@ Accepted risks and constraints:
 - The scripts use HTTP Basic Auth, so credentials are sent with every request. This is safe only because the traffic stays on loopback.
 - For a shared or deployed setup, remove the 8080 host mapping and expose the API only through an extra TLS site in Caddy (e.g. `https://localhost:8444 → server:8080`).
 
-Issue with setup was caused by an invalid CORS request, as caddy thought the request from https://localhost:8443 was invalid as it came from http://localhost:8080, which it rejected. Had to update Caddy to `X-Forwarded-Port 8443` as it assumed the original port would be the default HTTPS port of 443.
+Issue with setup was caused by an invalid CORS request, as Caddy thought the request from https://localhost:8443 was invalid as it came from http://localhost:8080, which it rejected. Had to update Caddy to `X-Forwarded-Port 8443` as it assumed the original port would be the default HTTPS port of 443.
 
 ## RBAC
 We use the built-in RBAC options in Apache HugeGraph and set up the following roles:
@@ -129,7 +129,7 @@ We use the built-in RBAC options in Apache HugeGraph and set up the following ro
 The permissions are enforced even for Gremlin queries, so a viewer could not use Gremlin queries to modify the graph.
 
 ## Encryption
-We recommend using disk-encryption to protect data at rest. This can be done with FileVault on MacOS, BitLocker on Windows, and dm-crypt on Linux. We are encrypting the pii field of `person` to show that individual field encryption is possible, but we do not recommend it for any data that should be used for querying, as it would prevent searching for that property. Finally, we are using HTTPS for Hubble, while the API is only available on localhost, giving us encryption in transit.
+We recommend using disk-encryption to protect data at rest. This can be done with FileVault on macOS, BitLocker on Windows, and dm-crypt on Linux. We are encrypting the pii field of `person` to show that individual field encryption is possible, but we do not recommend it for any data that should be used for querying, as it would prevent searching for that property. Finally, we are using HTTPS for Hubble, while the API is only available on localhost, giving us encryption in transit.
 
 ## Backup and recovery
 The project uses **full cold physical backups** of the HugeGraph data volume, including graph data, schema and access control information. Backups are compressed, encrypted with GPG and protected by a signed SHA-256 manifest. The component supports manual and scheduled backups, configurable retention, secondary SFTP storage and recovery into a separate Docker project. See [backup/README.md](backup/README.md) for architecture, configuration, usage and limitations.
@@ -156,7 +156,7 @@ services:
 `Sample_queries.md` contains example queries to find suspicious data that was generated. This may serve as motivation to show some use-cases of the database.
 
 ## AI Disclosure
-Throughout the project, LLMs have been used to assist with coding, and to work through the Hugegraphs documentation to setup the database. All architectural decisions were taken without AI assistance, including choice of DBMS, schema, backup methods, and types of encryption. The LLMs were then used to help with the implementation. The exact usecases are the following:
+Throughout the project, LLMs have been used to assist with coding, and to work through the HugeGraphs documentation to set up the database. All architectural decisions were taken without AI assistance, including choice of DBMS, schema, backup methods, and types of encryption. The LLMs were then used to help with the implementation. The exact use cases are the following:
 - CLI commands to set up the initial database.
 - Initial coding assistance in `scripts/setup_schema.py` and `scripts/setup_rbac.py`, but both files were later fully rewritten by hand.
 - Identification that slow queries are logged in the `slow-query.log` file inside docker, but realisation of reducing the threshold to 10ms to log all actions our own.
