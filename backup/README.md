@@ -1,7 +1,9 @@
 # Backup and recovery
 
 Full cold physical backup of the HugeGraph data volume and recovery into a separate Docker project.
-Tested with HugeGraph 1.8.0 (standalone, RocksDB) on Linux in WSL 2.
+Tested with HugeGraph 1.8.0 (standalone, RocksDB) on Linux in WSL 2 (Windows 11) and on macOS with Docker Desktop. A backup made on macOS (ARM64) was also recovered on a different computer, Windows 11 with WSL 2 (AMD64). The test record below lists the datasets and computers; details are in [TESTING.md](../TESTING.md).
+
+**Platforms.** Windows (WSL 2) is the main environment: backup, scheduling and recovery were all run there. On macOS, manual backup and recovery were run and the backup was recovered elsewhere; a scheduler on macOS was not tested. Native Linux was not tested. Run the commands in a Linux environment (WSL 2, Linux, or macOS with the tools listed under Setup).
 
 ## Architecture
 
@@ -45,11 +47,22 @@ Recovery returns data to the selected backup point. The 24-hour RPO depends on s
 files, 3.9 MB archive): the server was healthy again 23 s after a backup began to stop it (test requests failed
 for 17 s); one recovery with checks took 49 s, another 86 s with little free memory. Larger data takes longer.
 
+### Test record
+
+| Test | Dataset | Backup downtime | Recovery | Checks |
+|---|---|---|---|---|
+| Windows 11, WSL 2, 30 November 2026 | synthetic, 47 MB of database files, 3.9 MB archive | 17 s of failed requests (healthy again after 23 s) | 49 s (86 s with little free memory) | not recorded here |
+| Windows 11 laptop, WSL 2 and Docker, 2 December 2026 (latest smoke test) | synthetic data, 260 vertices, 657 edges, 109 sessions | 20.2 s | 47 s | 23 checks: 22 passed, 0 failed, 1 administrator review item (12 sessions that violate the authorisation rule) |
+| macOS with a local Docker deployment, 2 December 2026 (team member's review, pull request #2) | synthetic data, 251 vertices, 610 edges, 100 sessions (older data, before the shared-device scenario) | 13.1 s | 36.8 s | 23 checks: 22 passed, 0 failed, 1 administrator review item (8 violating sessions) |
+| **Cross-machine:** backup on macOS (Docker Desktop, ARM64), recovery on a Windows 11 laptop with WSL 2 (AMD64), 2 December 2026 | the macOS database of the previous row (251 vertices, 610 edges, 100 sessions), a new backup of 71 archive entries (346,992 bytes) | 8.8 s (reported by the sender) | 50.9 s for recovery and start-up; 54.3 s including the 3.4 s of verification | 23 checks: 22 passed, 0 failed, 0 not tested, 1 administrator review item (8 violating sessions, the expected count); verification passed |
+
+These are single runs. They show that backup and recovery worked in these environments; they are not a benchmark, and the timings must not be compared with each other because the datasets, computers and Docker setups differ. The macOS figures were reported by the team member who ran that test and were not repeated by us. The first two recoveries ran on the same computer as the backup. In the cross-machine run the signature, the archive checksum and all 71 archive entries were verified on the second computer, the server image was the same pinned multi-platform image (arm64 variant on the source, amd64 variant on the recovery computer), the printed counts equal the sender's figures, and the verifier checked the logins, schema names, indexes, access rules (not property filters), 20 of 20 `pii` values and the format of 20 safe word hashes (the original words were not verified). It covers one direction (macOS to Windows/WSL) with one dataset; it does not show recovery in other combinations or with larger data. The latest WSL smoke test used throw-away test keys and had secondary storage disabled; secondary storage was tested in earlier WSL experiments and in the macOS review.
+
 ## Setup
 
-Requirements: Linux or WSL 2, Python 3.11+, Git, Docker with Compose (usable **without `sudo`**), `gpg`,
+Requirements: Linux, WSL 2 or macOS, Python 3.11+, Git, Docker with Compose (usable **without `sudo`**), `gpg`,
 `gpgv`, `pinentry`, `sftp` and `ssh-keygen` (Ubuntu:
-`sudo apt install gnupg gpgv pinentry-curses openssh-client`), and the database set up as in the main README.
+`sudo apt install gnupg gpgv pinentry-curses openssh-client`; macOS with Homebrew: `brew install python gnupg pinentry git`), and the database set up as in the main README.
 Keep repository and backup folder on the Linux file system (not `/mnt/c`). Run commands from the repository.
 
 ```bash
@@ -174,29 +187,33 @@ docker volume rm dems_recovery_<name>_server-data   # DELETES the recovered data
 
 ## Keys
 
-`<base>` holds `operator/` (signing key without passphrase, valid 2 years; recovery public key; SSH key),
-`admin/` (passphrase-protected recovery private key), `trust/` (signature verification key) and `sftp/`. Both
-roles are on one computer: **logical, not physical** separation. Keep protected, independent copies of the exported recovery key, its passphrase (stored separately), `trust/signers.gpg`, the fingerprints in `config.toml`, backup-time secrets and the revocation certificate in `admin/gnupg/openpgp-revocs.d/`:
+`<base>` holds `operator/` (the **private signing key** without passphrase, valid 2 years; the recovery public key; SSH key),
+`admin/` (passphrase-protected recovery private key), `trust/` (`signers.gpg`, the **public signature verification key**) and `sftp/`. Both
+roles are on one computer: **logical, not physical** separation. Only the public verification key is shared with a recovery computer. The private signing key is not needed for recovery and must not be handed over. Keep protected, independent copies of the exported recovery key, its passphrase (stored separately), `trust/signers.gpg`, the fingerprints in `config.toml`, backup-time secrets and the revocation certificate in `admin/gnupg/openpgp-revocs.d/`:
 
 ```bash
 gpg --homedir ~/dems-backup/admin/gnupg --armor --output /media/offline/recovery-private.asc --export-secret-keys
 ```
 
-**Recovery on another computer.** Use your own copies, never keys or fingerprints from a backup set or the
-storage server:
+**Recovery on another computer** (done once, from macOS to Windows with WSL 2). Never take keys or fingerprints from a backup set or the storage server. A public signing key may arrive with the package, but compare its fingerprint with the one the sender gave you through a **separate** channel. Send the private recovery key and its passphrase separately from the package and from each other, and do not keep them in a synchronised or Git folder.
 
 ```bash
 install -d -m 700 ~/recovery-keys ~/dems-backup ~/dems-backup/trust
+export GPG_TTY="$(tty)"                            # the passphrase prompt needs an interactive terminal
 gpg --homedir ~/recovery-keys --import recovery-private.asc
-cp backup/config.example.toml ~/dems-backup/config.toml
+cp backup/config.example.toml ~/dems-backup/config.toml     # or the configuration sent with the package
+docker pull <server image with the digest in config.toml>   # restore never pulls images itself
+docker pull alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+# backup-time `.env` values: decrypt the file sent encrypted to the recovery key, owner-only, outside Git
+gpg --homedir ~/recovery-keys --output saved.env --decrypt backup-time.env.gpg
 ```
 
-Put `signers.gpg` into `~/dems-backup/trust/`, fill in `recipient`, `signing` and `trusted_signers` from your trusted records, and set the matching image digests. Copy the encrypted backup set, obtain the compatible images and backup-time secrets, and run `restore` with `--keys ~/recovery-keys`. Recovery on a second physical computer has not been tested.
+Put `signers.gpg` into `~/dems-backup/trust/`, fill in `recipient`, `signing` and `trusted_signers` from your trusted records, and set the matching image digests. In the one test the server image was a multi-platform digest and Docker chose the variant of the recovery computer. Copy the encrypted backup set (its folder name must be the backup ID), run `verify` and then `restore` with `--keys ~/recovery-keys`, in a new base folder and with a new `--name`, so that no existing database, key or recovery is touched.
 
 - **Recovery key or passphrase lost:** existing backups cannot be recovered without another usable copy of the key and passphrase. Create new keys and back up.
 - **Recovery key leaked:** treat old archives as exposed; create a new key and backup, then review retention and securely dispose of obsolete copies as appropriate.
-- **Signing key expiry:** sets signed by an expired key are refused. Extend the key in time, export it again to
-  both `signers.gpg` files (`trust/`, `sftp/`) and restart the storage container (not tested).
+- **Signing key expiry:** sets signed by an expired key are refused. Extend the key in time, export its public part again to
+  both `signers.gpg` files (`trust/`, `sftp/`) and restart the storage container. Expiry handling and key extension have not been tested in practice.
 - **Signing key leaked:** replace it in `trusted_signers` and both `signers.gpg` files, restart the storage
   container and back up. Sets signed by the old key are then refused.
 
@@ -205,14 +222,17 @@ Put `signers.gpg` into `~/dems-backup/trust/`, fill in `recipient`, `signing` an
 - One standalone server; downtime and size grow with the data. Do not back up during schema or account changes.
 - Only a recovery proves that an archive can be decrypted.
 - One recovery key, no off-site or immutable copy. Whoever controls the backup computer can sign false backups.
+- Secondary storage runs on the same computer. It simulates a second location and does not protect against the loss of that computer (prototype limitation).
+- Key management is manual: no automated key rotation or expiry reminder is implemented (from code reading). The signing key is valid for 2 years, and sets signed by an expired key are refused until the key is extended (see Keys; not tested). The recovery key and its passphrase must be kept by you.
+- Application secrets are not part of the backup: keep the `.env` values valid at backup time (including the Fernet key for `pii`), the TLS certificate and Hubble data separately, and keep them matching the backup.
 - Tests observed the HugeGraph image briefly exposing the administrator password and/or token secret in startup `sed` arguments. Restrict host and Docker access; this upstream exposure remains unresolved.
 - The upload account has no quota and can upload again an old genuine set that retention removed.
 - Stored corruption is detected during verification, retrieval or scheduled-set retention; no continuous integrity monitoring is provided.
 - Damaged sets, `.partial` folders and untransferred sets use disk space.
 - A second interruption during `restore` can leave the recovery server running (`docker ps`).
 - A data volume with a native snapshot folder is refused.
-- Not tested: systemd timer, cold WSL start by a task, power loss, full disk, a second physical computer, large
-  data, the live project database.
+- Not tested: systemd timer, cold WSL start by a task, a scheduler on macOS, power loss, full disk, recovery from Windows to macOS or on native Linux, large
+  data, the live project database. Recovery on a different computer was tested once, with one dataset (see the test record).
 
 **For production:** separate and off-site storage with immutable copies (3-2-1), offline or vault-held
 recovery keys with a second recipient, a protected signing key, monitoring and alerts, regular recovery drills,

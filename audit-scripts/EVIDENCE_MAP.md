@@ -9,6 +9,11 @@ Links map the committed evidence to its generating commands and tested code cont
 | [backup-missing-key.txt](../audit-evidence/backup-missing-key.txt) | `cbff237` | [C108](COMMANDS.md#c108) / [Python](python/backup-missing-key.py) |
 | [backup-retention-test.txt](../audit-evidence/backup-retention-test.txt) | `cbff237` | [C110](COMMANDS.md#c110) / [Python](python/backup-retention-test.py) |
 | [backup-tampered-verify.txt](../audit-evidence/backup-tampered-verify.txt) | `cbff237` | [C102](COMMANDS.md#c102) |
+| [cross-machine-recovery-environment.txt](../audit-evidence/cross-machine-recovery-environment.txt) | `2ab87d9` | Recovery computer facts; see [Cross-machine recovery](#cross-machine-recovery) |
+| [cross-machine-recovery-handoff.json](../audit-evidence/cross-machine-recovery-handoff.json) | `2ab87d9` | Written by the sender's backup package; see [Cross-machine recovery](#cross-machine-recovery) |
+| [cross-machine-recovery-report.json](../audit-evidence/cross-machine-recovery-report.json) | `2ab87d9` | Report written by `restore.py restore`; see [Cross-machine recovery](#cross-machine-recovery) |
+| [cross-machine-recovery-restore.txt](../audit-evidence/cross-machine-recovery-restore.txt) | `2ab87d9` | `restore.py verify` and `restore.py restore`; see [Cross-machine recovery](#cross-machine-recovery) |
+| [cross-machine-recovery-sender-log.txt](../audit-evidence/cross-machine-recovery-sender-log.txt) | `2ab87d9` | Log of the sender's backup tool; see [Cross-machine recovery](#cross-machine-recovery) |
 | [direct-grant-state-check.txt](../audit-evidence/direct-grant-state-check.txt) | `69de4d4` | [C043](COMMANDS.md#c043) |
 | [encryption-after-update.txt](../audit-evidence/encryption-after-update.txt) | `cbff237` | [C117](COMMANDS.md#c117) / [Python](python/encryption-after-update.py) |
 | [encryption-coverage.txt](../audit-evidence/encryption-coverage.txt) | `69de4d4` | [C062](COMMANDS.md#c062) |
@@ -28,3 +33,7 @@ Links map the committed evidence to its generating commands and tested code cont
 | [secondary-write-protection.txt](../audit-evidence/secondary-write-protection.txt) | `cbff237` | [C116](COMMANDS.md#c116) / [Python](python/secondary-write-protection.py) |
 | [server-version.json](../audit-evidence/server-version.json) | `69de4d4` | [C014](COMMANDS.md#c014) |
 | [violation-query-comparison.txt](../audit-evidence/violation-query-comparison.txt) | `cbff237` | [C118](COMMANDS.md#c118) / [Python](python/violation-query-comparison.py) |
+
+## Cross-machine recovery
+
+The `cross-machine-recovery-*` files record the recovery of a backup made on macOS on a different computer (Windows 11, WSL 2) on 2 December 2026. They were produced after the command record above was written, so they have no `C` number. The recovery used the existing `restore.py verify` and `restore.py restore` commands as described in [backup/README.md](../backup/README.md) (Recovery on another computer), and the results are summarised in [TESTING.md](../TESTING.md). `cross-machine-recovery-handoff.json` and `cross-machine-recovery-sender-log.txt` come from the sender's package. Tested code `2ab87d9` is the commit of the backup tool named in that package.

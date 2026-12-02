@@ -11,7 +11,7 @@ Scope and evidence: [TESTING.md](TESTING.md). This register distinguishes observ
 | F3 | Administrative audit context identified requester/path but not clearly user-create/delete action, success outcome and created target. Successful HTTP responses established outcome during testing, but an investigator should not depend on the tester's terminal history. | Future work: structured actor/action/target/outcome/time/request-ID events correlated with committed changes, excluding passwords and hashes. |
 | F4 | Another user could view/load Hubble query text and status; database denied execution of an unauthorized query. Statements may themselves contain personal details or sensitive literals, so access control on execution alone does not protect history confidentiality. Original result payload disclosure was not shown. | Previously identified team limitation independently reproduced; final-version retest not completed. Future work: server-side history ownership/access checks. Keeping sensitive literals out of shared history remains a documented usage limitation. |
 | F5 | Tested 404/403 responses exposed Java traces/internal implementation details. Useful reconnaissance information, not an observed bypass. | Future work: concise client errors with correlation IDs and detailed traces restricted to protected logs. |
-| F6 | README claims complete logging after lowering slow-query threshold to 10 ms. Faster requests can be omitted; slow-query logs are not a complete security audit trail. | Documentation follow-up: distinguish timing-based request logs from audit events and remove the complete-logging claim, including its repetition in AI disclosure. |
+| F6 | README claims complete logging after lowering slow-query threshold to 10 ms. Faster requests can be omitted; slow-query logs are not a complete security audit trail. | Documentation follow-up: distinguish timing-based request logs from audit events and remove the complete-logging claim, including its repetition in AI disclosure. Done in the README's logging section and AI disclosure (documentation update after this register was written). |
 
 ## Configuration and design observations
 
@@ -33,7 +33,7 @@ Scope and evidence: [TESTING.md](TESTING.md). This register distinguishes observ
 
 ## Testing limitations
 
-Different physical machine recovery was unavailable. Automatic scheduling on Mac, secondary retention, full disk, power loss, large data and exhaustive attack routes remain untested. The scheduled job command and local retention were tested separately; neither proves daily triggering. Code updates did not regenerate the dataset; the newly added shared-device example needs separately prepared data before demonstration.
+Recovery on a different physical machine was tested once (a macOS backup recovered on Windows with WSL 2, one dataset; see [TESTING.md](TESTING.md)). Automatic scheduling on Mac, secondary retention, full disk, power loss, large data and exhaustive attack routes remain untested. The scheduled job command and local retention were tested separately; neither proves daily triggering. Code updates did not regenerate the dataset; the newly added shared-device example needs separately prepared data before demonstration.
 
 ## Status interpretation
 

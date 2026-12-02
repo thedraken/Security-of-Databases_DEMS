@@ -1,0 +1,18 @@
+Cross-machine recovery, environment facts (2 December 2026)
+
+Source (reported by the sender in HANDOFF.json and the package README, not observed by the recovery team):
+  macOS, Docker Desktop, Linux container platform: linux/arm64
+  repository commit of the backup tool: 2ab87d9f210c06892c9b7c9e90a75273a1c7284a
+  server image: hugegraph/hugegraph@sha256:42542818a6079510b7cdc63181ccea3158c8b4dc894954e0c9356c5e9315674e
+
+Destination (observed):
+  Windows 11 laptop, CPU architecture X64 (WSL: uname -m = x86_64)
+  WSL 2, Ubuntu 24.04.3 LTS, Docker 29.1.3, Compose 2.40.3+ds1-0ubuntu1~24.04.1
+  Docker server architecture: x86_64
+  server image used (same digest as the source): architecture amd64
+  recovered server: bound to 127.0.0.1:18091, container reported healthy; stopped gracefully afterwards (exit code 143), container, volume and network kept
+  package ZIP SHA-256 matched the sender's separate .sha256 file (578e561b1a409c79d70f750a5575101a6c6487c385d4375629c2cdfc2ca2a433)
+  signing key fingerprint 0506E82E83C9C580D1FFF7A7706CC11B1D1F3223: identical in the public key file, configuration, manifest and package README; also confirmed by the sender through a separate team channel (stated by the recovery operator, not visible in the files)
+  recovery key fingerprint 1C22667054B204EEFA81DC7E670C2266149F443A
+
+Not evidence: the recovery was one run in one direction (macOS to Windows/WSL) with one dataset.
