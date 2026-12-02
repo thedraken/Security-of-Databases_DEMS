@@ -5,12 +5,12 @@
 - [x] See if we can improve & export logging somehow
 - [x] Add some more weird data:
 - [x] Rework README
-- [ ] Create Powerpoint
+- [x] Create Powerpoint
 - [ ] Create demo videos
-- [ ] Document code
+- [x] Document code
   - [x] create_env.py
   - [x] common.py
-  - [ ] generate_data.py
+  - [x] generate_data.py
   - [x] pii.py
   - [x] setup_rbac.py
   - [x] setup_schema.py

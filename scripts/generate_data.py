@@ -236,21 +236,28 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
         the list of violations created, and the dictionary of
         name->safe_word values
     """
-    #TODO Add better comments on what the code does
+    #Generae out random seed
     rng = random.Random(seed)
+
+    #Graph builder class, we will insert data shortly
     g = GraphBuilder()
 
+    #Insert some network vertexes used in our service use
     networks = {cidr: g.vertex("network", cidr=cidr)
                 for cidr in [DATACENTER_NETWORK] + [net for _, net in DEPARTMENTS.values()]}
     internet = g.vertex("network", cidr="0.0.0.0/0")
 
-    servers = {}
+    #Create a switch and add some ip addresses for the switch, add the
+    # joining edge
     core_switch = g.vertex("device", name="core-switch", asset_id="NET-001",
                            status="active", type="switch")
     ip_ = g.vertex("ip_address", address="10.20.0.1", is_public=False)
     g.edge("has_ip", core_switch, ip_)
     g.edge("in_network", ip_, networks[DATACENTER_NETWORK])
 
+    #Create the servers that people will gain access to, starting with 11
+    # and keep increasing the number
+    servers = {}
     for n, server in enumerate(SERVERS, start=1):
         servers[server] = g.vertex("device", name=server, asset_id=f"SRV-{n:03d}",
                                    status="active", type="server")
@@ -259,12 +266,14 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
         g.edge("in_network", ip_, networks[DATACENTER_NETWORK])
         g.edge("connected_to_device", servers[server], core_switch)
 
+    #Create the services, adding which server it is hosted on
     services = {}
     for name, (description, server) in SERVICES.items():
         services[name] = g.vertex("service", name=name, description=description,
                                   status="online")
         g.edge("hosts", servers[server], services[name])
 
+    #Create our role vertices, adding the permissions the role grants
     roles, permissions, allowed_by_role = {}, {}, {}
     for role_name, (privilege, grants) in ROLES.items():
         roles[role_name] = g.vertex("role", name=role_name, privilege_level=privilege)
@@ -278,12 +287,14 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
             g.edge("grants_permission", roles[role_name], permissions[key])
             allowed_by_role[role_name].add(service)
 
+    #Same for creating departments, adding the role the department grants
     departments = {}
     for dept, (dept_roles, _) in DEPARTMENTS.items():
         departments[dept] = g.vertex("department", name=dept)
         for role_name in dept_roles:
             g.edge("gives_role", departments[dept], roles[role_name])
 
+    #Assign those departments to people
     dept_names = list(DEPARTMENTS)
     assignment = [dept_names[i % len(dept_names)] for i in range(len(people))]
     rng.shuffle(assignment)
@@ -301,6 +312,8 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
     # Used later to add devices with multiple accounts
     all_accounts = []
 
+    #Now to create some people,  assigning them a department
+    # and add things like the safe words, job title, and the PII
     users, used_usernames, host_counter = [], set(), {}
     for n, (name, dept) in enumerate(zip(people, assignment), start=1):
         dept_roles, office_net = DEPARTMENTS[dept]
@@ -313,7 +326,7 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
         g.edge("works_in_department", person, departments[dept])
 
 
-        # Normalise and join first and last name by dots
+        # Normalise and join first and last name by dots to create usernames
         # i.e. Jöhn Doe -> john.doe
         name_parts = name.split()
         base = ".".join(p for p in (ascii_slug(part) for part in name_parts) if p) or f"user{n}"
@@ -322,6 +335,7 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
             username, suffix = f"{base}{suffix}", suffix + 1
         used_usernames.add(username)
 
+        #Add the privilege and account details for the person
         privilege = max((ROLES[r][0] for r in dept_roles),
                         key=["low", "medium", "high"].index)
         account = g.vertex("account", account_id=f"ACC-{n:04d}", username=username,
@@ -331,16 +345,20 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
         for role_name in dept_roles:
             g.edge("has_role", account, roles[role_name])
 
+        #Create a laptop
         laptop = g.vertex("device", name=f"lt-{username}", asset_id=f"LT-{n:04d}",
                           status="active", type="laptop")
         all_laptops.append(laptop)
+        #Give the person access to the laptop
         g.edge("uses_device", person, laptop)
+        #Assign that device an IP address
         host_counter[office_net] = host_counter.get(office_net, 9) + 1
         address = office_net.rsplit(".", 1)[0] + f".{host_counter[office_net]}"
         ip_ = g.vertex("ip_address", address=address, is_public=False)
         g.edge("has_ip", laptop, ip_)
         g.edge("in_network", ip_, networks[office_net])
 
+        #Time to add the roles and what they can access to the person
         allowed = set().union(*(allowed_by_role[r] for r in dept_roles))
         users.append({"person": person, "account": account, "laptop": laptop,
                       "ip": ip_, "username": username, "department": dept,
@@ -429,10 +447,14 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
             g.edge("session_from_device", session, all_laptops[laptop_id])
 
 
+    #Create our outward facing IP address
     public_ip = g.vertex("ip_address", address="203.0.113.50", is_public=True)
     g.edge("in_network", public_ip, internet)
 
     expected.sort(key=lambda v: v["date_opened"])
+
+    #Return our data, the graphBuilder, the violations, and also the
+    # safe_words for us to print out later to check
     return g, expected, safe_words
 
 
