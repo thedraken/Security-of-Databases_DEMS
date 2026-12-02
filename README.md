@@ -156,11 +156,13 @@ services:
 `Sample_queries.md` contains example queries to find suspicious data that was generated. This may serve as motivation to show some use-cases of the database.
 
 ## AI Disclosure
-Throughout the project, LLMs have been used to assist with coding, and to work through the Hugegraphs documentation to setup the database. All architectural decisions were taken without AI assistance, including choice of DBMS, schema, backup methods, and types of enryption. The LLMs were then used to help with the implementation. The exact usecases are the following:
-- CLI commands to set up the intial database.
+Throughout the project, LLMs have been used to assist with coding, and to work through the Hugegraphs documentation to setup the database. All architectural decisions were taken without AI assistance, including choice of DBMS, schema, backup methods, and types of encryption. The LLMs were then used to help with the implementation. The exact usecases are the following:
+- CLI commands to set up the initial database.
 - Initial coding assistance in `scripts/setup_schema.py` and `scripts/setup_rbac.py`, but both files were later fully rewritten by hand.
-- Identification that slow queries are logged in the `slow-query.log` file inside docker, but realization of reducing the threshold to 10ms to log all actions our own.
+- Identification that slow queries are logged in the `slow-query.log` file inside docker, but realisation of reducing the threshold to 10ms to log all actions our own.
 - Help with bug-fixing throughout the project.
-- Initial shape of data for the files in `json/`, altough all the data and the general schema was filled in with hand.
+- Initial shape of data for the files in `json/`, although all the data and the general schema was filled in with hand.
 - `curl_api_reference.md`, containing examples of API calls. The file was created with ChatGPT, but tested and corrected by hand to verify that all commands work.
 - Gremlin queries in `Sample_queries.md`: Used an LLM to translate our descriptions into correct Gremlin queries.
+- Assistance with pii.py and creating suitable function for encrypting and hashing data
+- Assistance with activating HTTPS for the UI, including setup of personal certificates inside the `setup_environment.sh`
