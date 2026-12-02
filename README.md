@@ -8,12 +8,12 @@ We are using Apache HugeGraph as an underlying DBMS, and implement a simple RBAC
 The purpose of this graph database is the analysis of devices, sessions and incidents. 
 - For device management, it gives an overview over shared networks, IP addresses being reused, people using the same device, and reachable attack paths over devices.
 - For session management, the database allows for more oversight, and possibly notice one account creating a large amount of sessions, a device being used from different accounts, or sessions being created for sessions with invalid accounts.
-- For incident management, it allows for a quick analyis of security events, and analysis of any patterns evolving in the data, such as one user being involved in security incidents repeatedly.
+- For incident management, it allows for a quick analysis of security events, and analysis of any patterns evolving in the data, such as one user being involved in security incidents repeatedly.
 
 By combining these three focuses into one database, we can give a more complete overview over different security measures. Being a graph database, we can efficiently traverse the data, model connections, find outliers, and create strong queries to analyze our system.
 
 ## Setup
-To setup the database, you need **python**, **Docker** and **mkcert** installed.
+To setup the database, you need **python3**, **Docker** and **mkcert** installed.
 ### Script setup
 You can use `./full_setup.sh` to create the environment, create the docker, and then setup the DB. The steps are also broken down into:
 - `scripts/setup_environment.sh`
@@ -119,7 +119,7 @@ Issue with setup was caused by an invalid CORS request, as caddy thought the req
 ## RBAC
 We use the built-in RBAC options in Apache HugeGraph and set up the following roles:
 
-| Role | Permission | Explanation
+| Role | Permission | Explanation|
 | -------- | ------- | ------- |
 | Project Admin | READ, WRITE, DELETE, EXECUTE on the entire graph and schema | The project admin gets full access to everything in the graph (except user management). |
 | Contributor | READ, WRITE, DELETE, EXECUTE on the entire graph | Contributor can fully modify all data in the graph, but cannot change the graph schema. |
