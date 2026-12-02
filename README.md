@@ -3,7 +3,7 @@
 This is a group project to create a graph database for the class _Security of Databases_ at the University of Luxembourg. The database should help with asset management, session control, and investigating security incidents.\
 We are using Apache HugeGraph as an underlying DBMS, and implement a simple RBAC scheme on top of this.
 
-![Picture of the graph schema](https://github.com/thedraken/Security-of-Databases_DEMS/blob/main/pngs/graph_scheme.png "Graph schema")
+![Picture of the graph schema](pngs/graph_scheme.png "Graph schema")
 
 The purpose of this graph database is the analysis of devices, sessions and incidents. 
 - For device management, it gives an overview over shared networks, IP addresses being reused, people using the same device, and reachable attack paths over devices.
