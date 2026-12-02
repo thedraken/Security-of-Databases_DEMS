@@ -1,0 +1,8 @@
+# Log of the sender (macOS) as delivered in the package, sender-verification.txt
+2026-12-02T19:21:04Z INFO dems-20261202T192104Z-manual started
+2026-12-02T19:21:06Z INFO server stopped after 2.4 s
+2026-12-02T19:21:12Z INFO server healthy again; outage 8.8 s
+2026-12-02T19:21:13Z INFO dems-20261202T192104Z-manual published: 346992 bytes, 71 entries, 8.9 s
+2026-12-02T19:21:14Z INFO dems-20261202T192104Z-manual stored on secondary storage and verified
+
+2026-12-02T19:22:55Z INFO dems-20261202T192104Z-manual: complete, signed by a trusted key, checksum correct (manual, 2026-12-02T19:21:04+00:00)

@@ -1,0 +1,134 @@
+{
+ "backup_id": "dems-20261202T192104Z-manual",
+ "project": "dems_recovery_teamcheck",
+ "port": 18091,
+ "physical_recovery": "completed",
+ "functional_verification": "passed",
+ "administrator_review": "required",
+ "ready_for_use": "only after the administrator review",
+ "durations": {
+  "content_check_seconds": 0.3,
+  "extract_and_compare_seconds": 5.4,
+  "start_seconds": 44.1,
+  "restore_to_running_seconds": 50.9,
+  "verification_seconds": 3.4,
+  "total_seconds": 54.3
+ },
+ "checks": [
+  {
+   "check": "request without password refused",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "wrong password refused",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "administrator password of backup time accepted",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "check": "schema propertykeys (names only): all configured entries exist",
+   "status": "PASS",
+   "detail": "24"
+  },
+  {
+   "check": "schema vertexlabels (names only): all configured entries exist",
+   "status": "PASS",
+   "detail": "11"
+  },
+  {
+   "check": "schema edgelabels (names only): all configured entries exist",
+   "status": "PASS",
+   "detail": "19"
+  },
+  {
+   "check": "schema indexlabels (names only): all configured entries exist",
+   "status": "PASS",
+   "detail": "16"
+  },
+  {
+   "check": "vertices readable",
+   "status": "PASS",
+   "detail": "{'account': 20, 'department': 5, 'device': 27, 'ip_address': 28, 'network': 7, 'permission': 15, 'person': 20, 'role': 6, 'security_event': 12, 'service': 11, 'session': 100}"
+  },
+  {
+   "check": "edges readable",
+   "status": "PASS",
+   "detail": "{'applies_to': 15, 'causes_event': 12, 'connected_to_device': 6, 'gives_role': 10, 'grants_permission': 15, 'has_account': 20, 'has_ip': 27, 'has_role': 40, 'hosts': 11, 'in_network': 28, 'originated_from': 12, 'session_created_by': 100, 'session_from_device': 100, 'session_used_service': 100, 'targeted': 12, 'uses_device': 20, 'uses_service': 62, 'works_in_department': 20}"
+  },
+  {
+   "check": "sessions that violate the authorization rule",
+   "status": "REVIEW",
+   "detail": "8"
+  },
+  {
+   "check": "indexed queries return the stored elements",
+   "status": "PASS",
+   "detail": "16 of 16 indexes had data to test"
+  },
+  {
+   "check": "users: all configured entries exist",
+   "status": "PASS",
+   "detail": "5"
+  },
+  {
+   "check": "groups: all configured entries exist",
+   "status": "PASS",
+   "detail": "4"
+  },
+  {
+   "check": "targets with their resources: all configured entries exist",
+   "status": "PASS",
+   "detail": "6"
+  },
+  {
+   "check": "permissions: all configured entries exist",
+   "status": "PASS",
+   "detail": "19"
+  },
+  {
+   "check": "memberships: all configured entries exist",
+   "status": "PASS",
+   "detail": "4"
+  },
+  {
+   "check": "login and session read of project_admin_test",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "check": "login and session read of contributor_test",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "check": "login and session read of session_user_test",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "check": "login and session read of viewer_test",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "check": "viewer cannot write",
+   "status": "PASS",
+   "detail": "HTTP 403"
+  },
+  {
+   "check": "encrypted values readable with the field key",
+   "status": "PASS",
+   "detail": "20/20"
+  },
+  {
+   "check": "safe words have the scrypt hash format (words not verified)",
+   "status": "PASS",
+   "detail": "20/20"
+  }
+ ]
+}
