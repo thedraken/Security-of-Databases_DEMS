@@ -1,0 +1,1 @@
+2026-12-02T01:38:08Z INFO fetched and verified: <BACKUP_BASE>/fetched/dems-20261202T012820Z-manual

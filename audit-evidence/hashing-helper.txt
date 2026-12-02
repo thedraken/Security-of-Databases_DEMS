@@ -1,0 +1,3 @@
+PASS: correct secret accepted
+PASS: incorrect secret rejected
+PASS: same secret produces different salted hashes; both verify

@@ -1,0 +1,6 @@
+Expected cases: 8
+Detected cases: 8
+Missing cases: 0
+Unexpected cases: 0
+PASS: detected cases exactly match the planted violations
+No individual records or credentials printed

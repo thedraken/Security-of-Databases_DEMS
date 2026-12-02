@@ -1,0 +1,1302 @@
+{
+  "description": "Audit test-command index. Reference timestamps identify when commands were supplied, not when they executed.",
+  "commands": [
+    {
+      "id": "C001",
+      "supplied_utc": "2026-11-30T09:32:13.400Z",
+      "tested_commit": "69de4d4",
+      "outputs": [],
+      "source_block_sha256": "45fe4e50dc05adc285598ff551e4c7e88f114e0983aba335103712c4781e7106",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C002",
+      "supplied_utc": "2026-11-30T09:33:26.901Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "commit.txt",
+        "rbac-initial.txt"
+      ],
+      "source_block_sha256": "d7076b71b7fc945a45f31a1eb269e5027a030ae5f012558954448c57bd3de2de",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C003",
+      "supplied_utc": "2026-11-30T09:36:20.699Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "contributor-schema-create.txt"
+      ],
+      "source_block_sha256": "a94721d9e375214b93a97bc33df34391772ad38540bd8e8f25b83fd1996d66d9",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C004",
+      "supplied_utc": "2026-11-30T09:38:01.431Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "project-admin-schema-create.txt"
+      ],
+      "source_block_sha256": "9c3025c0bbb03192baf12fd7d6483e0dd656fb9a7a3b9a2b548a929fdda463e5",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C005",
+      "supplied_utc": "2026-11-30T09:39:11.589Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "project-admin-schema-verify.txt"
+      ],
+      "source_block_sha256": "71ea67796826979f5a88ec0161a1fef51a649eda3979b1a6270e06043d8fd5c4",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C006",
+      "supplied_utc": "2026-11-30T09:40:06.750Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "project-admin-schema-cleanup.txt"
+      ],
+      "source_block_sha256": "63c98092c83e11507fea9fc4f7439b60b6375e46f6d37981e56047fa93f9a729",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C007",
+      "supplied_utc": "2026-11-30T09:40:41.179Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "schema-cleanup-verify.txt"
+      ],
+      "source_block_sha256": "e656f30a39e14f6b553a7efc0c3ee29370bf8ed9adab7d0b3518ca6b367d2bb3",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C008",
+      "supplied_utc": "2026-11-30T09:41:20.909Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "project-admin-list-users.txt"
+      ],
+      "source_block_sha256": "ec14759d911938a5cd81e0fe893e54268035c023ba2a362f44386c7dbc0b028c",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C009",
+      "supplied_utc": "2026-11-30T09:42:51.422Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "project-admin-read-admin.txt"
+      ],
+      "source_block_sha256": "a63f7c22345bca24fe7bc562c1884916f105304296ac2fc114408655d83873c7",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C010",
+      "supplied_utc": "2026-11-30T09:43:44.784Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "project-admin-create-user.txt"
+      ],
+      "source_block_sha256": "05d9293a71f52a91a6a3f9061b8397dff945164fc106e1aa2c3912c2ad5274bd",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C011",
+      "supplied_utc": "2026-11-30T09:44:39.431Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "auth-probe-cleanup.txt"
+      ],
+      "source_block_sha256": "0c43f8090f31c47d87fdd7d1c44a2daeb1820b02af6704d5d7e846442460f180",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C012",
+      "supplied_utc": "2026-11-30T09:45:26.568Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "contributor-create-user.txt"
+      ],
+      "source_block_sha256": "ef4273c701d619cd1deae2bc2507d171428bde34c966eca18080f9ffc1181c30",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C013",
+      "supplied_utc": "2026-11-30T09:46:24.011Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "contributor-probe-cleanup.txt"
+      ],
+      "source_block_sha256": "447dcdee8c497fa82eb624e1aeb7bc2596750360241b46dc65e275f2a11baed3",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C014",
+      "supplied_utc": "2026-11-30T09:49:54.652Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "server-version.json"
+      ],
+      "source_block_sha256": "393d0644e167028da0fac2333e45b6e997160f9e6fffe21ad375168a20d015fe",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C015",
+      "supplied_utc": "2026-11-30T09:50:54.419Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "unauthenticated-read.txt"
+      ],
+      "source_block_sha256": "c05f90ef0c5b99479ab411ea03e28cde61d4bbb70b533fae278a653fa6e43434",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C016",
+      "supplied_utc": "2026-11-30T09:56:59.164Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "incorrect-password-read.txt"
+      ],
+      "source_block_sha256": "8ea8039ba596608a1775e965f701c19e330c2b1cf687a69ae4c4eb2135122853",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C017",
+      "supplied_utc": "2026-11-30T09:59:16.779Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "viewer-authenticated-read.txt"
+      ],
+      "source_block_sha256": "ce803daf95c128e4d2948319771d002b82df72b61424880f978d0b1609698c7c",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C018",
+      "supplied_utc": "2026-11-30T09:59:47.039Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "https-interface.txt"
+      ],
+      "source_block_sha256": "f5b1c7d1611caed70cc6f40057d5e06a9634286d7ea7b4c65d827109b69bbaef",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C019",
+      "supplied_utc": "2026-11-30T10:00:28.137Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "http-interface-redirect.txt"
+      ],
+      "source_block_sha256": "d005813bf3ebccfaa1bb7e3d377648387048ab7b0444a5ef819e3c5c14d73f25",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C020",
+      "supplied_utc": "2026-11-30T10:01:02.408Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "service-exposure.txt"
+      ],
+      "source_block_sha256": "69d61184322d12cc0bf50f0300ef8c9295ff6a517794d9f43d65c2e1cdb389ba",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C021",
+      "supplied_utc": "2026-11-30T10:08:30.081Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "escalation-probe-create.txt"
+      ],
+      "source_block_sha256": "f0249634b3061647e881b395243c2e1e5b422cddc4ff5c0faa51d5829fe0ecea",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C022",
+      "supplied_utc": "2026-11-30T10:09:32.670Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "escalation-schema-before.txt"
+      ],
+      "source_block_sha256": "ea7c5c43bfa9e89b9736c9476c4505bf1d2bfd8d5d6c14ebfe51e0cd4c840610",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C023",
+      "supplied_utc": "2026-11-30T10:10:08.100Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "escalation-schema-before-retry.txt"
+      ],
+      "source_block_sha256": "cf67c1b26d980cf3d337bbe4cede03999ca039fe1dcb8b7f34c678b50db781d2",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C024",
+      "supplied_utc": "2026-11-30T10:10:38.924Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "contributor-escalation-membership.txt"
+      ],
+      "source_block_sha256": "98953f896908453e28c4d3689ad0e9b3276e6e4adb94800d351728dc73d91b36",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C025",
+      "supplied_utc": "2026-11-30T10:11:30.788Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "project-admin-escalation-membership.txt"
+      ],
+      "source_block_sha256": "72c30ef3c2ad7d4719a4ca9871239dab1923de7ea64f81bfd93e206e290f984f",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C026",
+      "supplied_utc": "2026-11-30T10:12:12.614Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "escalation-schema-after.txt"
+      ],
+      "source_block_sha256": "5358f72e1ed9812587e8516c9c476b42fb200a7bacd83ffb8c44799ed05b96c2",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C027",
+      "supplied_utc": "2026-11-30T10:13:03.952Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "escalation-probe-cleanup.txt"
+      ],
+      "source_block_sha256": "2144450946f18f1f75ded653a9d7dbc41d80eb1ef3f2a120cd3c84449857500d",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C028",
+      "supplied_utc": "2026-11-30T10:14:40.897Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "integrity-device-create.txt"
+      ],
+      "source_block_sha256": "7812597b229fbe233a0cd74f8d905f6051713d930e79ae480411e399c25257f2",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C029",
+      "supplied_utc": "2026-11-30T10:15:31.790Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "viewer-update-device.txt"
+      ],
+      "source_block_sha256": "c07061fe85f679467968b8516d9fe25a2ec90383c15bce8bf5f44210c352a358",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C030",
+      "supplied_utc": "2026-11-30T10:16:46.261Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "viewer-update-state-check.txt"
+      ],
+      "source_block_sha256": "231f3f5d63f01a3fdfb639ac631de9a393b63fba71b427350aea13d93ba69265",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C031",
+      "supplied_utc": "2026-11-30T10:17:20.901Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "contributor-update-device.txt"
+      ],
+      "source_block_sha256": "c8e57ed90490c6d7a8d249b086f0cf9f48ab746bb6eb21c19f5badc791cca3e4",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C032",
+      "supplied_utc": "2026-11-30T10:18:08.504Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "integrity-device-cleanup.txt"
+      ],
+      "source_block_sha256": "be986be208809fc33b67e046aa72255fe5e5d4f8a6ef999214dd816deaacab7d",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C033",
+      "supplied_utc": "2026-11-30T10:19:36.517Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "gremlin-device-create.txt"
+      ],
+      "source_block_sha256": "34015317517e37b72241b2adf2e919c89c40b290c49558f6605a1ad14782573f",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C034",
+      "supplied_utc": "2026-11-30T10:20:14.820Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "viewer-gremlin-update.txt"
+      ],
+      "source_block_sha256": "aac4f2b262133ac8ade197671c92dde061ad55479aeabc7ac8b6a2d10ec2b169",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C035",
+      "supplied_utc": "2026-11-30T10:20:53.333Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "viewer-gremlin-state-check.txt"
+      ],
+      "source_block_sha256": "5329f2c6d910264cbe022fed294fa5ffa08e663fc79cdc768acb7343ef82416c",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C036",
+      "supplied_utc": "2026-11-30T10:21:19.975Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "contributor-gremlin-update.txt"
+      ],
+      "source_block_sha256": "7233094bb7d92b156e100b561ff561ab2d8d8ffcf74032f7cf0fd391fd755c7f",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C037",
+      "supplied_utc": "2026-11-30T10:22:40.539Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "contributor-gremlin-state-check.txt"
+      ],
+      "source_block_sha256": "f15324c733ad50bcb0fcc08f493ec3536a213e1a8e1d7ff8399f00e331363a90",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C038",
+      "supplied_utc": "2026-11-30T10:23:05.854Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "gremlin-device-cleanup.txt"
+      ],
+      "source_block_sha256": "b524b6efdecd2cc7ce139fabac3ed42e9cbc20c40ab91866bc864ce3f12bff13",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C039",
+      "supplied_utc": "2026-11-30T15:00:49.683Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "grant-probe-group-create.txt"
+      ],
+      "source_block_sha256": "06f4f2894805a636c88c808f00a183ea80fe1bdac541f2007346a65fcb11e875",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C040",
+      "supplied_utc": "2026-11-30T15:01:54.285Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "grant-target-ids.txt"
+      ],
+      "source_block_sha256": "2da922056947451814d20845ede5b51109f81addbfe9679bf1d0977a9e5d5d5d",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C041",
+      "supplied_utc": "2026-11-30T15:03:15.311Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "contributor-direct-grant.txt"
+      ],
+      "source_block_sha256": "5da2c62f278337aebe9d5073e4cb0e1b32089472dc776868d10540ecaf654c8f",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C042",
+      "supplied_utc": "2026-11-30T15:03:49.877Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "project-admin-direct-grant.txt"
+      ],
+      "source_block_sha256": "4c1d9900c19a6cd53c4197be3949a03f7a50a0179cce0b3047c40525cc0117e1",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C043",
+      "supplied_utc": "2026-11-30T15:04:43.143Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "direct-grant-state-check.txt"
+      ],
+      "source_block_sha256": "562cc62fe97501618d2b4e9e8689e540093b8fa42992a50eb3b12e18e9c451eb",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C044",
+      "supplied_utc": "2026-11-30T15:05:16.677Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "admin-direct-grant-control.txt"
+      ],
+      "source_block_sha256": "26af2223123d53114519590c877c953daf947194eb002c413c4a970b2dd6255f",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C045",
+      "supplied_utc": "2026-11-30T15:07:41.912Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "direct-grant-cleanup.txt"
+      ],
+      "source_block_sha256": "c77fbf793b167c2d3b8d2ec523ccd2c9083fba1476786c65ae8d81766c9659d4",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C046",
+      "supplied_utc": "2026-11-30T15:08:15.012Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "grant-probe-group-cleanup.txt"
+      ],
+      "source_block_sha256": "e5c19d3131521ad53a8a029197d044a1ea24e765ba174b56b6d70d13be33479a",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C047",
+      "supplied_utc": "2026-11-30T15:09:39.594Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "reset-probe-create.txt"
+      ],
+      "source_block_sha256": "b0a9fd33ff2b733bda3fee941f7a409e7a246c7a4803d024c89a1148506f26c1",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C048",
+      "supplied_utc": "2026-11-30T15:11:08.777Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "reset-probe-auth-before.txt"
+      ],
+      "source_block_sha256": "02795fdccb2ca87db72ed7c8f839b3c19035a37bcce9c4a2c1d0237e28c1eca0",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C049",
+      "supplied_utc": "2026-11-30T15:11:41.966Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "contributor-reset-other-user.txt"
+      ],
+      "source_block_sha256": "f0e2b5a0136d2116d7badf428d3565c0334dc12dd43058c300249b39744628dd",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C050",
+      "supplied_utc": "2026-11-30T15:13:16.891Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "project-admin-reset-other-user.txt"
+      ],
+      "source_block_sha256": "0b7e672c01bd6dfebe615a5e391ce5a7c13629f4743de1b112429730ad087ed4",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C051",
+      "supplied_utc": "2026-11-30T15:13:41.057Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "reset-original-password-after.txt"
+      ],
+      "source_block_sha256": "2112cc1b08ac3334d9c004ecf2f40166335f4133f3ed176379f12dadf0354cfd",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C052",
+      "supplied_utc": "2026-11-30T15:13:41.057Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "reset-proposed-password-after.txt"
+      ],
+      "source_block_sha256": "d68f7d4bf6e31daba5b1cbf0628db38053d06be49af1f0d360cb9840be5212aa",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C053",
+      "supplied_utc": "2026-11-30T15:14:09.418Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "reset-probe-cleanup.txt"
+      ],
+      "source_block_sha256": "9f2b6b3e315da11c209c0f0ab1e7a1e27f1e1acaa2c31019c30cbc0a8c806225",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C054",
+      "supplied_utc": "2026-11-30T15:29:07.449Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "encryption-roundtrip.txt"
+      ],
+      "source_block_sha256": "fd3bce17a2ae313e843e1d4f7d6909833eda8755f81a267b3bb01e765187eb22",
+      "temporary_password_redacted": false,
+      "python_script": "python/encryption-roundtrip.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C055",
+      "supplied_utc": "2026-11-30T15:29:51.521Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "encryption-rejection.txt"
+      ],
+      "source_block_sha256": "585131073999d6acc9769001a695214a168cb1790edb8df15f0376380860e15d",
+      "temporary_password_redacted": false,
+      "python_script": "python/encryption-rejection.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C056",
+      "supplied_utc": "2026-11-30T15:30:30.369Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "encryption-stored-data.txt"
+      ],
+      "source_block_sha256": "3ece8dde329bcafcbed2f735ff76ef36ccf2fcd221184d960ccfb0ec2a206a7d",
+      "temporary_password_redacted": false,
+      "python_script": "python/encryption-stored-data.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C057",
+      "supplied_utc": "2026-11-30T15:31:00.184Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "hashing-helper.txt"
+      ],
+      "source_block_sha256": "b7a580e973e18b478133155862a78955022635d0ec53432d90068a6b9dfbc595",
+      "temporary_password_redacted": false,
+      "python_script": "python/hashing-helper.py",
+      "compatibility_adjustments": [
+        "Use pii._verify_secret in the updated helper; the initial helper used pii.verify_secret."
+      ]
+    },
+    {
+      "id": "C058",
+      "supplied_utc": "2026-11-30T15:32:40.986Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "hashing-stored-data.txt"
+      ],
+      "source_block_sha256": "37fa6f8c9cd9642c5f0c5210a9fcb1517ad673a271d25a25e432bd07b785bf9c",
+      "temporary_password_redacted": false,
+      "python_script": "python/hashing-stored-data.py",
+      "compatibility_adjustments": [
+        "Use pii._verify_secret in the updated helper; the initial helper used pii.verify_secret."
+      ]
+    },
+    {
+      "id": "C059",
+      "supplied_utc": "2026-11-30T15:33:03.115Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-file-inventory.txt"
+      ],
+      "source_block_sha256": "6f3298ec333fbd5b37ddf6853c67c166a751c49e5bd7227a9d8808a5cadbf844",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C060",
+      "supplied_utc": "2026-11-30T15:38:15.839Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "tracked-sensitive-files.txt"
+      ],
+      "source_block_sha256": "28903f2a309b15112022507cfab02b437c4d9ef69d0220acab52cee72dd55862",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C061",
+      "supplied_utc": "2026-11-30T15:39:04.262Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "data-field-inventory.txt"
+      ],
+      "source_block_sha256": "4b8b75c8aec35da8c1a55890c68523895c58010242630317a9291b226ac349c1",
+      "temporary_password_redacted": false,
+      "python_script": "python/data-field-inventory.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C062",
+      "supplied_utc": "2026-12-01T20:05:23.683Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "encryption-coverage.txt"
+      ],
+      "source_block_sha256": "4bc97de117532e2382d7d5c35b5c69b8a837315d043f098ad8b119b9864d3fc5",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C063",
+      "supplied_utc": "2026-12-01T20:34:49.988Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-sample.txt"
+      ],
+      "source_block_sha256": "6f9eefc5355003e32790a48452d1443eee1f05ec819b7349620859a09ebcf641",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C064",
+      "supplied_utc": "2026-12-01T20:35:43.390Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-denied-and-authentication.txt"
+      ],
+      "source_block_sha256": "90bf6f7989b7a63e36395115057704e169f96665c072796ec51141f9e778cb40",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C065",
+      "supplied_utc": "2026-12-01T20:36:41.599Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-authentication-fresh-check.txt"
+      ],
+      "source_block_sha256": "4bf7ea0824a65f4baf194cabb0502d90ba7d3c31dfb1b5e32ed13bad8fe7ac9d",
+      "temporary_password_redacted": false,
+      "python_script": "python/log-authentication-fresh-check.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C066",
+      "supplied_utc": "2026-12-01T20:46:43.917Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-modification-correlation.txt"
+      ],
+      "source_block_sha256": "f25c705dfe2718d1a4ca15457bc7de1946c04d27249c6f0b4faf57949538b25c",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C067",
+      "supplied_utc": "2026-12-01T20:48:54.185Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-modification-correlation-all.txt"
+      ],
+      "source_block_sha256": "ef5666c5c12592e4d66ec8e69a200e62e2092617064e6974893edea75eb8655b",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C068",
+      "supplied_utc": "2026-12-01T20:54:25.644Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-probe-start.txt"
+      ],
+      "source_block_sha256": "911ef579c40a3bf2be5938cdf34d620694d69b9acd691a40e812cea87a53e45a",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C069",
+      "supplied_utc": "2026-12-01T20:54:25.644Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-device-create.txt"
+      ],
+      "source_block_sha256": "ed0edb3d209508586646e3df0824369098cad82692528fc01baf3f6db36314a5",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C070",
+      "supplied_utc": "2026-12-01T20:55:58.007Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-viewer-update.txt"
+      ],
+      "source_block_sha256": "cf9851d04d7207117380b7a3279364533da4d190368f2fc98096c3e49156f6d7",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C071",
+      "supplied_utc": "2026-12-01T20:55:58.007Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-viewer-state.txt"
+      ],
+      "source_block_sha256": "5fe0fd82060d5029dfd746283b9b62bf557349e8538ce306cdee403b84738921",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C072",
+      "supplied_utc": "2026-12-01T20:55:58.007Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-probe-events-initial.txt"
+      ],
+      "source_block_sha256": "2a92d8f633d3e211070abdb02901a4c602abb287f68d6d4f2201f3d13e719860",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C073",
+      "supplied_utc": "2026-12-01T20:57:06.510Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-contributor-update.txt"
+      ],
+      "source_block_sha256": "6cd661d10bc7701096928da2b7f5dce61d8007dbd115f4ea62e40e69179b5bbf",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C074",
+      "supplied_utc": "2026-12-01T20:57:06.510Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-contributor-state.txt"
+      ],
+      "source_block_sha256": "efaa9a7dc39089f44ffa1d4fc1f10f9088a31d8212ca9822ede2a8243912cb14",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C075",
+      "supplied_utc": "2026-12-01T20:57:06.510Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-probe-events-final.txt"
+      ],
+      "source_block_sha256": "26804e03159929109664f6130fabd5b025ffc0bfa3d9e661f23df37808d615c9",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C076",
+      "supplied_utc": "2026-12-01T20:58:01.629Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-device-cleanup.txt"
+      ],
+      "source_block_sha256": "85df9b8b8f1cb0878caec1c858a35671fe85192cd9f900a565850001839251c5",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C077",
+      "supplied_utc": "2026-12-01T20:58:57.003Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-probe-complete.txt"
+      ],
+      "source_block_sha256": "b8c3f8b4a69546becf4eeeeee0f18432b1cd8d1dece23d89f81502d9182f1242",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C078",
+      "supplied_utc": "2026-12-01T20:59:17.824Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "authentication-console-window.txt"
+      ],
+      "source_block_sha256": "ae4a2bd2c828254f2bcee6c38046f77f0246e65aa64aa28e088269d3a1c1d1fa",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C079",
+      "supplied_utc": "2026-12-01T21:07:33.943Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-administrative-coverage.txt"
+      ],
+      "source_block_sha256": "206b2648ebc1a464c361ae129fbe8fa7b5c9cf5fff187dc2be4f53d1a1b363f6",
+      "temporary_password_redacted": false,
+      "python_script": "python/log-administrative-coverage.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C080",
+      "supplied_utc": "2026-12-01T21:08:01.671Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-user-create.txt"
+      ],
+      "source_block_sha256": "10955eda05402e8626b8c78cffaf299fcfd13839197407fa98529a95d8296147",
+      "temporary_password_redacted": true
+    },
+    {
+      "id": "C081",
+      "supplied_utc": "2026-12-01T21:08:45.911Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-user-delete.txt"
+      ],
+      "source_block_sha256": "ceee78b3eeb6c6107daa9e7c70fbac5e3b290777e1f8ff29cfd57f3b68434d07",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C082",
+      "supplied_utc": "2026-12-01T21:08:45.911Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-user-events.txt"
+      ],
+      "source_block_sha256": "de43d65fcecf22341f5f6d499a797b22780e69185398e4ea8a383a4fcfe2f99a",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C083",
+      "supplied_utc": "2026-12-01T21:13:29.761Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-continuity-check.txt"
+      ],
+      "source_block_sha256": "e87841861f4432d57641d8ae8b5b7bca67ecbd6adff0308f806f53ecfc66a6c5",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C084",
+      "supplied_utc": "2026-12-01T21:14:23.935Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-files-recursive.txt"
+      ],
+      "source_block_sha256": "03dd2649d3716b69d849bd88d70b12e45f896054be5989db17d087400c97f860",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C085",
+      "supplied_utc": "2026-12-01T21:15:16.768Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-archive-inventory.txt"
+      ],
+      "source_block_sha256": "f0dc46d3dc2109c6f3a7a14df9acc5fadda947711a3cd6003b397c767fb621c6",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C086",
+      "supplied_utc": "2026-12-01T21:16:13.950Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "logging-user-events-with-archives.txt"
+      ],
+      "source_block_sha256": "25d2d01efd60182a9fd5219cfa679d5b978556b9d71a8dcde93e1156ee142477",
+      "temporary_password_redacted": false,
+      "python_script": "python/logging-user-events-with-archives.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C087",
+      "supplied_utc": "2026-12-01T21:16:45.866Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "user-management-audit-context.txt"
+      ],
+      "source_block_sha256": "32078c95e5f610cc110c4de7a7481a59194097a69bf47c8542afd9629f3cc1e5",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C088",
+      "supplied_utc": "2026-12-01T21:18:51.216Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "authentication-log-search-complete.txt"
+      ],
+      "source_block_sha256": "1b3ed429188990e934dda723a7565171fd665c9155efe1216d041ab731a49e83",
+      "temporary_password_redacted": false,
+      "python_script": "python/authentication-log-search-complete.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C089",
+      "supplied_utc": "2026-12-01T21:45:27.392Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "hubble-origin-after-fix.txt"
+      ],
+      "source_block_sha256": "8c12dc7379c113ad57a36825f7c0086801807a8a5ed45270a7137795d8920563",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C090",
+      "supplied_utc": "2026-12-01T22:00:53.949Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "browser-login-console.txt"
+      ],
+      "source_block_sha256": "8d66cc1a2fe9efd2db6e11fea16c4e99638d72f507f3692958f6c394063e5b87",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C091",
+      "supplied_utc": "2026-12-01T22:01:41.684Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "browser-login-log-locations.txt"
+      ],
+      "source_block_sha256": "36c19e69827043706e7bfa61f420aa8b8deeec3012174f2bb8e014101f47c73c",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C092",
+      "supplied_utc": "2026-12-01T22:02:21.365Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "hubble-browser-login-window.txt"
+      ],
+      "source_block_sha256": "04b0b4700f968c11d29e17dd08309ef1fceeb5546e46cba27ace3352c9e1a252",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C093",
+      "supplied_utc": "2026-12-01T22:06:04.890Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-access-permissions.txt"
+      ],
+      "source_block_sha256": "e4e3f5fdc0753b87eb3510daff75051e10125f31ed9d1f8a32705d7bd28d45dc",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C094",
+      "supplied_utc": "2026-12-01T22:08:46.109Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "log-rotation-retention-config.txt"
+      ],
+      "source_block_sha256": "e21957ff895f1116a49ca7c765fc939b760d34ad2634df75129c034d09439188",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C095",
+      "supplied_utc": "2026-12-01T22:10:20.624Z",
+      "tested_commit": "69de4d4",
+      "outputs": [
+        "audit-log-retention-detail.txt"
+      ],
+      "source_block_sha256": "bb59d13ae943ea8547448e1e0ded11d8d4252558b0953119970a86b4cc2ab5d7",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C096",
+      "supplied_utc": "2026-12-01T23:51:01.843Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "backup-prerequisites.txt"
+      ],
+      "source_block_sha256": "bc4209af7abef730cda1b2b64c6140beff483a89cac834f4da0eb3780aa96c8e",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C097",
+      "supplied_utc": "2026-12-02T00:03:28.223Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "backup-tools-and-image.txt"
+      ],
+      "source_block_sha256": "b0ec6b52682679c73c8e77bbcec1f924e758b2ac8efd000e414b2a3021235d87",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C098",
+      "supplied_utc": "2026-12-02T01:27:47.852Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "recovery-source-baseline.json"
+      ],
+      "source_block_sha256": "e0588a62bf0d64bab5076b2ec31638c27a792183fdf5cd7671b62774ab5c8562",
+      "temporary_password_redacted": false,
+      "python_script": "python/recovery-source-baseline.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C099",
+      "supplied_utc": "2026-12-02T01:28:15.252Z",
+      "tested_commit": "cbff237",
+      "outputs": [],
+      "source_block_sha256": "c300b83437de2cef26a35408b3b8f95a3cff9a288aa9262602758abe76873321",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C100",
+      "supplied_utc": "2026-12-02T01:28:49.600Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "backup-genuine-verify.txt"
+      ],
+      "source_block_sha256": "6599cc2de39a58d35a189d482e0a6f0dc11f2ed40706d234ec7f86d0e2326e39",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C101",
+      "supplied_utc": "2026-12-02T01:29:31.281Z",
+      "tested_commit": "cbff237",
+      "outputs": [],
+      "source_block_sha256": "0eca534304f0a7c956ceb8c9843bc878dcafda6880f06d26882426c7aa201cb1",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C102",
+      "supplied_utc": "2026-12-02T01:29:31.281Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "backup-tampered-verify.txt"
+      ],
+      "source_block_sha256": "c4f215f4f71b3812a89d4fb014e30b1a568db43a66d3a042bdd1168b59ed5373",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C103",
+      "supplied_utc": "2026-12-02T01:30:05.743Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "recovery-restore.txt"
+      ],
+      "source_block_sha256": "a8a052e2705a249e3e64bfb84c6a5cd8cdc1f1432a1d3d531f88c544856f4420",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C104",
+      "supplied_utc": "2026-12-02T01:30:20.430Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "recovery-restore.txt"
+      ],
+      "source_block_sha256": "f9ae2ea38f5b06a2b778690bb60640e7141a09544aac836fe6064e52253f2c04",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C105",
+      "supplied_utc": "2026-12-02T01:31:35.590Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "recovery-independent-counts.txt"
+      ],
+      "source_block_sha256": "f6b41b76e1284189f1f8cd40ff39b45d4c469b91b300e150ead53a8f88875bff",
+      "temporary_password_redacted": false,
+      "python_script": "python/recovery-independent-counts.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C106",
+      "supplied_utc": "2026-12-02T01:33:28.176Z",
+      "tested_commit": "cbff237",
+      "outputs": [],
+      "source_block_sha256": "fce23850330496afc58bd8acd436641ba730ba8ceaf1b8eafb0b710334046a22",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C107",
+      "supplied_utc": "2026-12-02T01:33:28.176Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "backup-manifest-tampered.txt"
+      ],
+      "source_block_sha256": "32933f3e03df30fd86764b2263ee20da3d8bd1d33eab15364cee084ece101386",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C108",
+      "supplied_utc": "2026-12-02T01:34:07.967Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "backup-missing-key.txt"
+      ],
+      "source_block_sha256": "9b5d904dfef6e74435ae31dc74166599df215d75b88845eecc0fedc6230a92d4",
+      "temporary_password_redacted": false,
+      "python_script": "python/backup-missing-key.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C109",
+      "supplied_utc": "2026-12-02T01:34:44.985Z",
+      "tested_commit": "cbff237",
+      "outputs": [],
+      "source_block_sha256": "1b6d5d20661e2942e5d885679ca700b9a7c055573282b72e596e538ea8e16482",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C110",
+      "supplied_utc": "2026-12-02T01:35:29.883Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "backup-retention-test.txt"
+      ],
+      "source_block_sha256": "ab14300571033f367042ce6c9fae915a428c914c35115915a6a78262ce5930b6",
+      "temporary_password_redacted": false,
+      "python_script": "python/backup-retention-test.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C111",
+      "supplied_utc": "2026-12-02T01:36:49.150Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "secondary-storage-status.txt"
+      ],
+      "source_block_sha256": "c8486c4f97c98c4b3e0df6080c609792cfa39d201e4436d7777e3e7ea3ae13b3",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C112",
+      "supplied_utc": "2026-12-02T01:37:25.801Z",
+      "tested_commit": "cbff237",
+      "outputs": [],
+      "source_block_sha256": "07fadc5f2d00bfa092449b9e97fe61834b64e41f3c06759b997ecf7962c3763a",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C113",
+      "supplied_utc": "2026-12-02T01:37:25.801Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "secondary-transfer.txt"
+      ],
+      "source_block_sha256": "08e2e28fe7d22f52d76397dd3ff3362fcc1c9b5a8aac9ffcbd07c7d41aca55b8",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C114",
+      "supplied_utc": "2026-12-02T01:38:02.665Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "secondary-fetch.txt"
+      ],
+      "source_block_sha256": "4289d731b155b57cbd5908c762c0f1a8ba2c564772d5c6f6549c47707c03da87",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C115",
+      "supplied_utc": "2026-12-02T01:38:02.665Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "secondary-fetched-verify.txt"
+      ],
+      "source_block_sha256": "c2b770de98ea267d460b6ee651d8e57e7bff000aff4d9c0339bf3c604b6c489f",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C116",
+      "supplied_utc": "2026-12-02T01:38:26.922Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "secondary-write-protection.txt"
+      ],
+      "source_block_sha256": "463d55f3a10daa821dc3f45d50c7eb092c8e2e1539e53319347cc52a7c69adc0",
+      "temporary_password_redacted": false,
+      "python_script": "python/secondary-write-protection.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C117",
+      "supplied_utc": "2026-12-02T02:29:04.217Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "encryption-after-update.txt"
+      ],
+      "source_block_sha256": "44d47b524c0cfeb0f8804b822f712f7eacf09949a88d0465b83ec293b615980c",
+      "temporary_password_redacted": false,
+      "python_script": "python/encryption-after-update.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C118",
+      "supplied_utc": "2026-12-02T02:29:43.226Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "violation-query-comparison.txt"
+      ],
+      "source_block_sha256": "edd91a77cc6b17a031576d85d153e56f728f447f74301019238eecf37b45f0c1",
+      "temporary_password_redacted": false,
+      "python_script": "python/violation-query-comparison.py",
+      "compatibility_adjustments": []
+    },
+    {
+      "id": "C119",
+      "supplied_utc": "2026-12-02T02:33:09.477Z",
+      "tested_commit": "cbff237",
+      "outputs": [
+        "evidence-inventory.txt"
+      ],
+      "source_block_sha256": "a5c7a656336bd15cf4b311a50ff9070b8b7c6e7baf97b260bdbb4ef10f58a56f",
+      "temporary_password_redacted": false
+    },
+    {
+      "id": "C120",
+      "supplied_utc": "2026-11-30T15:34:41.784Z",
+      "tested_commit": "69de4d4",
+      "outputs": [],
+      "source_block_sha256": "9f893882901a1f350812cde1cf81188052bbcbb5d7fabba34977616bbb882b2b",
+      "temporary_password_redacted": false,
+      "language": "bash",
+      "coverage_note": "Diagnostic or manual query without a captured evidence-file target."
+    },
+    {
+      "id": "C121",
+      "supplied_utc": "2026-12-01T21:35:31.959Z",
+      "tested_commit": "69de4d4",
+      "outputs": [],
+      "source_block_sha256": "8d07d5b2c19c2e4d9b41b2cf91fd039f130554add81d2ba19e2d9eb5559b357c",
+      "temporary_password_redacted": false,
+      "language": "bash",
+      "coverage_note": "Diagnostic or manual query without a captured evidence-file target."
+    },
+    {
+      "id": "C122",
+      "supplied_utc": "2026-12-01T21:36:34.823Z",
+      "tested_commit": "69de4d4",
+      "outputs": [],
+      "source_block_sha256": "7b599e5d2e859c6cd26b6ffce05ce2dab11b3b854f68305a314e7b291bff6aa0",
+      "temporary_password_redacted": false,
+      "language": "bash",
+      "coverage_note": "Diagnostic or manual query without a captured evidence-file target."
+    },
+    {
+      "id": "C123",
+      "supplied_utc": "2026-12-01T21:36:57.361Z",
+      "tested_commit": "69de4d4",
+      "outputs": [],
+      "source_block_sha256": "6fc2a98de895f6168d8ff80c954e3c35b757380a287051768ed26db5472ca536",
+      "temporary_password_redacted": false,
+      "language": "bash",
+      "coverage_note": "Diagnostic or manual query without a captured evidence-file target."
+    },
+    {
+      "id": "C124",
+      "supplied_utc": "2026-12-01T21:39:21.161Z",
+      "tested_commit": "69de4d4",
+      "outputs": [],
+      "source_block_sha256": "a25e1c687c353796b87b78f782151a9312fb46706859b462f0687d1e384b4e40",
+      "temporary_password_redacted": false,
+      "language": "bash",
+      "coverage_note": "Diagnostic or manual query without a captured evidence-file target."
+    },
+    {
+      "id": "C125",
+      "supplied_utc": "2026-12-01T21:39:36.188Z",
+      "tested_commit": "69de4d4",
+      "outputs": [],
+      "source_block_sha256": "e373e89aaa5b9829ed3a2b164308fc922198a1a12e11047132a5357c444268c2",
+      "temporary_password_redacted": false,
+      "language": "bash",
+      "coverage_note": "Diagnostic or manual query without a captured evidence-file target."
+    },
+    {
+      "id": "C126",
+      "supplied_utc": "2026-12-01T21:39:56.011Z",
+      "tested_commit": "69de4d4",
+      "outputs": [],
+      "source_block_sha256": "3319bcc4599c8738b6a502a2379064b84dd7fc205c4d32de391991bf1254b1b9",
+      "temporary_password_redacted": false,
+      "language": "bash",
+      "coverage_note": "Diagnostic or manual query without a captured evidence-file target."
+    },
+    {
+      "id": "C127",
+      "supplied_utc": "2026-12-01T22:16:39.711Z",
+      "tested_commit": "69de4d4",
+      "outputs": [],
+      "source_block_sha256": "debb22bd74fdb7df526ce9368e1dd701e0ccbca850ffee11ed90aa6b4c39373b",
+      "temporary_password_redacted": false,
+      "language": "groovy",
+      "coverage_note": "Diagnostic or manual query without a captured evidence-file target."
+    }
+  ]
+}

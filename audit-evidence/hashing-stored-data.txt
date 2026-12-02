@@ -1,0 +1,3 @@
+PASS: all 20 stored sample hashes accept correct secrets
+PASS: all 20 reject incorrect secrets
+No secrets or hashes printed

@@ -1,0 +1,3 @@
+PASS: Original matches baseline: {'vertices': [251], 'edges': [610]}
+PASS: Recovered matches baseline: {'vertices': [251], 'edges': [610]}
+PASS: original and recovered databases both answer authenticated queries

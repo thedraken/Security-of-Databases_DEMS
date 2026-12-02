@@ -1,0 +1,3 @@
+PASS: genuine backup cannot be decrypted with an empty keyring
+GnuPG confirmed: required private key is absent
+No decrypted data or secrets printed

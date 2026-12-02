@@ -1,0 +1,55 @@
+2026-12-02T01:30:28Z INFO dems-20261202T012820Z-manual: signature and checksum verified
+gpg: encrypted with cv25519 key, ID E457857D924A99A4, created 2026-12-02
+      "DEMS backup recovery"
+2026-12-02T01:30:35Z INFO archive content equals the signed inventory (48 entries)
+gpg: encrypted with cv25519 key, ID E457857D924A99A4, created 2026-12-02
+      "DEMS backup recovery"
+2026-12-02T01:30:36Z INFO new volume dems_recovery_nen-audit_server-data filled and compared
+2026-12-02T01:31:03Z INFO dems_recovery_nen-audit runs on http://127.0.0.1:18090
+2026-12-02T01:31:04Z INFO dems_recovery_nen-audit: physical recovery completed in 36.8 s; functional verification passed; administrator review required
+  PASS       request without password refused
+  PASS       wrong password refused
+  PASS       administrator password of backup time accepted: HTTP 200
+  PASS       schema propertykeys (names only): all configured entries exist: 24
+  PASS       schema vertexlabels (names only): all configured entries exist: 11
+  PASS       schema edgelabels (names only): all configured entries exist: 19
+  PASS       schema indexlabels (names only): all configured entries exist: 16
+  PASS       vertices readable: {'account': 20, 'department': 5, 'device': 27, 'ip_address': 28, 'network': 7, 'permission': 15, 'person': 20, 'role': 6, 'security_event': 12, 'service': 11, 'session': 100}
+  PASS       edges readable: {'applies_to': 15, 'causes_event': 12, 'connected_to_device': 6, 'gives_role': 10, 'grants_permission': 15, 'has_account': 20, 'has_ip': 27, 'has_role': 40, 'hosts': 11, 'in_network': 28, 'originated_from': 12, 'session_created_by': 100, 'session_from_device': 100, 'session_used_service': 100, 'targeted': 12, 'uses_device': 20, 'uses_service': 62, 'works_in_department': 20}
+  REVIEW     sessions that violate the authorization rule: 8
+  PASS       indexed queries return the stored elements: 16 of 16 indexes had data to test
+  PASS       users: all configured entries exist: 5
+  PASS       groups: all configured entries exist: 4
+  PASS       targets with their resources: all configured entries exist: 6
+  PASS       permissions: all configured entries exist: 19
+  PASS       memberships: all configured entries exist: 4
+  PASS       login and session read of project_admin_test: HTTP 200
+  PASS       login and session read of contributor_test: HTTP 200
+  PASS       login and session read of session_user_test: HTTP 200
+  PASS       login and session read of viewer_test: HTTP 200
+  PASS       viewer cannot write: HTTP 403
+  PASS       encrypted values readable with the field key: 20/20
+  PASS       safe words have the scrypt hash format (words not verified): 20/20
+checks: 23, failed: 0, not tested: 0, to review: 1
+functional verification: PASSED. An administrator review is required before any use.
+
+SECURITY REVIEW before any use of the recovered database:
+  - Passwords of backup time are valid again, including the administrator password.
+  - Accounts and permissions removed after the backup exist again.
+  - Compare users, groups and permissions with what is intended today.
+  - Remove revoked accounts and change passwords. Rotate secrets if they leaked.
+  - Keep the server on localhost until the review is finished.
+  - Using it in place of the project database is a separate, manual decision.
+
+physical recovery: completed
+functional verification: passed
+administrator review: required
+ready for use: only after the administrator review
+Report: <BACKUP_BASE>/state/reports/dems_recovery_nen-audit-20261202T013028Z.json
+
+To remove this recovery later, by hand:
+  docker compose -p dems_recovery_nen-audit --env-file <BACKUP_BASE>/state/recovery/dems_recovery_nen-audit.env -f <PROJECT>/backup/compose.recovery.yml down -v
+      removes the container, its network and its unnamed application volume
+  docker volume rm dems_recovery_nen-audit_server-data
+      DELETES the recovered database; run it only when it is no longer needed
+  rm <BACKUP_BASE>/state/recovery/dems_recovery_nen-audit.env

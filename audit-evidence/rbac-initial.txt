@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- <PROJECT>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <PROJECT>
+plugins: Faker-40.63.0
+collecting ... collected 5 items
+
+scripts/tests/test_rbac.py::test_rbac_start[admin] PASSED                [ 20%]
+scripts/tests/test_rbac.py::test_rbac_start[project_admin] PASSED        [ 40%]
+scripts/tests/test_rbac.py::test_rbac_start[contributor] PASSED          [ 60%]
+scripts/tests/test_rbac.py::test_rbac_start[session_user] PASSED         [ 80%]
+scripts/tests/test_rbac.py::test_rbac_start[viewer] PASSED               [100%]
+
+- generated xml file: <PROJECT>/audit-results/rbac-initial.xml -
+============================== 5 passed in 1.38s ===============================

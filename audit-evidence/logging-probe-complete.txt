@@ -1,0 +1,14 @@
+20:2026-12-01 20:55:34 - User 'contributor_test' is allowed to write Resource{graphspace=DEFAULT,graph=hugegraph,type=VERTEX,operated=v[1192572051773194240]}
+33:2026-12-01 20:56:13 - User 'viewer_test' login from client [172.18.0.1:60004] with path '/graphspaces/DEFAULT/graphs/hugegraph/graph/vertices/1192572051773194240'
+35:2026-12-01 20:56:13 - User 'viewer_test' is allowed to read Resource{graphspace=DEFAULT,graph=hugegraph,type=VERTEX,operated=v[1192572051773194240]}
+36:2026-12-01 20:56:13 - User 'viewer_test' is denied to write Resource{graphspace=DEFAULT,graph=hugegraph,type=VERTEX,operated=v[1192572051773194240]}
+37:2026-12-01 20:56:42 - User 'viewer_test' login from client [172.18.0.1:61978] with path '/graphspaces/DEFAULT/graphs/hugegraph/graph/vertices/1192572051773194240'
+38:2026-12-01 20:56:42 - User 'viewer_test' is allowed to read Resource{graphspace=DEFAULT,graph=hugegraph,type=VERTEX,operated=v[1192572051773194240]}
+39:2026-12-01 20:57:24 - User 'contributor_test' login from client [172.18.0.1:58660] with path '/graphspaces/DEFAULT/graphs/hugegraph/graph/vertices/1192572051773194240'
+40:2026-12-01 20:57:24 - User 'contributor_test' is allowed to read Resource{graphspace=DEFAULT,graph=hugegraph,type=VERTEX,operated=v[1192572051773194240]}
+41:2026-12-01 20:57:24 - User 'contributor_test' is allowed to write Resource{graphspace=DEFAULT,graph=hugegraph,type=VERTEX,operated=v[1192572051773194240]}
+42:2026-12-01 20:57:36 - User 'viewer_test' login from client [172.18.0.1:62660] with path '/graphspaces/DEFAULT/graphs/hugegraph/graph/vertices/1192572051773194240'
+43:2026-12-01 20:57:36 - User 'viewer_test' is allowed to read Resource{graphspace=DEFAULT,graph=hugegraph,type=VERTEX,operated=v[1192572051773194240]}
+44:2026-12-01 20:58:35 - User 'contributor_test' login from client [172.18.0.1:56398] with path '/graphspaces/DEFAULT/graphs/hugegraph/graph/vertices/1192572051773194240'
+45:2026-12-01 20:58:35 - User 'contributor_test' is allowed to read Resource{graphspace=DEFAULT,graph=hugegraph,type=VERTEX,operated=v[1192572051773194240]}
+46:2026-12-01 20:58:35 - User 'contributor_test' is allowed to delete Resource{graphspace=DEFAULT,graph=hugegraph,type=VERTEX,operated=v[1192572051773194240]}

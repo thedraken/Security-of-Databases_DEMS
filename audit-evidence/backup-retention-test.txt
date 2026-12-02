@@ -1,0 +1,5 @@
+retention neither counts nor removes dems-20260101T000005Z-scheduled: the archive does not match the signed checksum
+PASS: oldest valid scheduled copy removed
+PASS: newest two valid scheduled copies retained
+PASS: manual, damaged and unfinished copies preserved
+Real backup store and configuration unchanged

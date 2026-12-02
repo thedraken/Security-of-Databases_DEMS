@@ -1,0 +1,3 @@
+PASS: wrong key rejected
+PASS: tampered ciphertext rejected
+PASS: original ciphertext still decrypts

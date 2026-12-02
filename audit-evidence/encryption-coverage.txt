@@ -1,0 +1,23 @@
+=== Mac storage encryption ===
+FileVault is On.
+=== Local secret-file permissions ===
+-rw-------  1 nen  staff   413 29 Nov 20:52 .env
+-rw-------  1 nen  staff  1704 29 Nov 20:56 hugegraph/docker/conf/caddy/certs/localhost-key.pem
+=== Configured connection addresses ===
+BASE_URL='http://localhost:8080'
+#Global options
+{
+    auto_https disable_redirects
+}
+
+#HTTPS for Hubble web client
+https://localhost:8443 {
+    tls /certs/localhost.pem /certs/localhost-key.pem
+    reverse_proxy hubble:8088
+    header Strict-Transport-Security "max-age=300"
+}
+
+#Plain HTTP which only redirects to HTTPS
+http://localhost:8088 {
+    redir https://localhost:8443{uri} permanent
+}

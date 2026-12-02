@@ -1,0 +1,1 @@
+2026-12-02T01:29:14Z INFO dems-20261202T012820Z-manual: complete, signed by a trusted key, checksum correct (manual, 2026-12-02T01:28:20+00:00)

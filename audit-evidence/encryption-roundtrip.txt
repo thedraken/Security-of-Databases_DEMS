@@ -1,0 +1,2 @@
+PASS: encrypted output differs from plaintext
+PASS: correct key recovers the original value

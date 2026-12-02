@@ -1,0 +1,4 @@
+PASS: encryption roundtrip
+PASS: wrong key rejected
+PASS: salted hashes verify correct values and reject incorrect values
+No keys, hashes or plaintext database values printed
