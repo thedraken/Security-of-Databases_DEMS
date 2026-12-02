@@ -164,5 +164,6 @@ Throughout the project, LLMs have been used to assist with coding, and to work t
 - Initial shape of data for the files in `json/`, although all the data and the general schema was filled in with hand.
 - `curl_api_reference.md`, containing examples of API calls. The file was created with ChatGPT, but tested and corrected by hand to verify that all commands work.
 - Gremlin queries in `Sample_queries.md`: Used an LLM to translate our descriptions into correct Gremlin queries.
+- Assistance with scripts to create random data generation and insert some special use cases
 - Assistance with pii.py and creating suitable function for encrypting and hashing data
 - Assistance with activating HTTPS for the UI, including setup of personal certificates inside the `setup_environment.sh`
