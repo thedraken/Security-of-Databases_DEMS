@@ -185,7 +185,6 @@ services:
 `Sample_queries.md` contains example queries to find suspicious data that was generated. This may serve as motivation to show some use-cases of the database. The violation query compares the current roles and permissions with past sessions. The role and permission edges have no validity period, so changes of rights over time cannot be analysed.
 
 ## AI Disclosure
-## AI Disclosure
 Throughout the project, LLMs have been used to assist with coding, and to work through the HugeGraphs documentation to set up the database. All architectural decisions were taken without AI assistance, including choice of DBMS, schema, backup methods, and types of encryption. The LLMs were then used to help with the implementation. The exact use cases are the following:
 - CLI commands to set up the initial database.
 - Initial coding assistance in `scripts/setup_schema.py` and `scripts/setup_rbac.py`, but both files were later fully rewritten by hand.
@@ -197,3 +196,6 @@ Throughout the project, LLMs have been used to assist with coding, and to work t
 - Assistance with scripts to create random data generation and insert some special use cases
 - Assistance with pii.py and creating suitable function for encrypting and hashing data
 - Assistance with activating HTTPS for the UI, including setup of personal certificates inside the `setup_environment.sh`
+- Assistance with researching and comparing HugeGraph backup and recovery methods, including secondary storage.
+- AI-assisted development and refinement of the backup and recovery scripts in `backup/`, including GPG encryption, digital signatures, integrity verification and recovery validation. The resulting implementation was reviewed and validated by the team through practical testing.
+- Assistance with developing backup and recovery tests, with test execution supervised and results reviewed by the team.
